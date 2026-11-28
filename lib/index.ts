@@ -21,7 +21,13 @@ export const calculateElbow = (
   let p2 = point2
   let orderFlipped = false
 
-  if (p1.x > p2.x || (p1.x === p2.x && p1.y > p2.y)) {
+  const hasStartDir = Boolean(p1.facingDirection)
+  const hasEndDir = Boolean(p2.facingDirection)
+  if (
+    (!hasStartDir && hasEndDir) ||
+    (hasStartDir === hasEndDir &&
+      (p1.x > p2.x || (p1.x === p2.x && p1.y > p2.y)))
+  ) {
     orderFlipped = true
     ;[p1, p2] = [p2, p1]
   }
