@@ -177,6 +177,19 @@ export const calculateElbowBends = (
     push({ x: p1.x + overshootAmount, y: p1.y + overshootAmount })
     push({ x: p2.x - overshootAmount, y: p1.y + overshootAmount })
     push({ x: p2.x - overshootAmount, y: p1.y })
+  } else if (startDir === "x+" && endDir === "none") {
+    if (p1.y === p2.y && p2.x >= p1.x) {
+      push({ x: p2.x, y: p2.y })
+    } else if (p1.y === p2.y) {
+      const turnX = p1.x + overshootAmount
+      push({ x: turnX, y: p1.y })
+      push({ x: turnX, y: p1.y + overshootAmount })
+      push({ x: p2.x, y: p1.y + overshootAmount })
+    } else {
+      const turnX = Math.max(midX, p1.x + overshootAmount)
+      push({ x: turnX, y: p1.y })
+      push({ x: turnX, y: p2.y })
+    }
   } else {
     globalThis.__DEBUG_CALCULATE_ELBOW_CASE = 8
     if (startDir === "x+") {
