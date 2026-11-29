@@ -108,7 +108,11 @@ export const calculateElbowBends = (
         push({ x: p2.x, y: (p1.y + p2.y) / 2 })
       }
     }
-  } else if (startDir === "x+" && endDir === "x+" && !yAligned) {
+  } else if (
+    startDir === "x+" &&
+    endDir === "x+" &&
+    (!yAligned || (xAligned && p1.y !== p2.y))
+  ) {
     globalThis.__DEBUG_CALCULATE_ELBOW_CASE = 3
     const commonX = Math.max(p1.x + overshootAmount, p2Target.x)
     push({ x: commonX, y: p1.y })
