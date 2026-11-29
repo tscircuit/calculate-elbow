@@ -83,6 +83,11 @@ export const calculateElbowBends = (
     } else if (!xAligned && !yAligned && p1.x < p2.x && p1.y > p2.y) {
       globalThis.__DEBUG_CALCULATE_ELBOW_CASE = 2.2
       push({ x: p2.x, y: p1.y })
+    } else if (xAligned && p1.y > p2.y) {
+      globalThis.__DEBUG_CALCULATE_ELBOW_CASE = 2.3
+      push({ x: p1.x + overshootAmount, y: p1.y })
+      push({ x: p1.x + overshootAmount, y: midY })
+      push({ x: p2.x, y: midY })
     } else if (xAligned) {
       globalThis.__DEBUG_CALCULATE_ELBOW_CASE = 2.3
       push({ x: p1.x + overshootAmount, y: p1.y })
@@ -146,11 +151,6 @@ export const calculateElbowBends = (
         push({ x: p1OvershootX, y: p1.y })
         push({ x: p1OvershootX, y: p2Target.y })
         push({ x: p2.x, y: p2Target.y })
-      } else if (p1.y === p2.y) {
-        globalThis.__DEBUG_CALCULATE_ELBOW_CASE = 4.5
-        push({ x: p1.x + overshootAmount, y: p1.y })
-        push({ x: p1.x + overshootAmount, y: p1.y - overshootAmount })
-        push({ x: p2.x, y: p1.y - overshootAmount })
       } else {
         globalThis.__DEBUG_CALCULATE_ELBOW_CASE = 4.6
         push({ x: midX, y: p1.y })
